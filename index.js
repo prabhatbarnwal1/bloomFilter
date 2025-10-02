@@ -7,14 +7,14 @@ N_ITEMS = 7000;
 N_TESTS = 3000;
 
 for (let i = 0; i < N_ITEMS; i++) {
-  filter.add(`${i}`);
+  filter.add(`read_post_id_${i}`);
 }
 
 const start_time = performance.now();
 
 let falsePositives = 0;
 for (let i = 0; i < N_TESTS; i++) {
-  search = filter.has(`${7000 + i}`);
+  search = filter.has(`new_post_id_${7000 + i}`);
   if (search) {
     falsePositives++;
   }
